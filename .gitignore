@@ -1,0 +1,20 @@
+# Dependências e Build (Vite / React)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Contexto local do AI Coding Agent (não versionar)
+AGENTS.md
+docs/
+
+# Logs e Editores
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
