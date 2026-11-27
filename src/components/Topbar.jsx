@@ -2,7 +2,7 @@ import { GraduationCap, Menu, Wifi, WifiOff } from 'lucide-react';
 
 export default function Topbar({ onMenuClick, online }) {
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur md:hidden">
+    <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur md:hidden">
       <div className="flex items-center gap-2">
         <button
           type="button"

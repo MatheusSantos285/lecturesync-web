@@ -5,7 +5,7 @@ import AuthLayout from './layouts/AuthLayout';
 import MainLayout from './layouts/MainLayout';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
-import GuiaPlaceholderPage from './pages/GuiaPlaceholderPage';
+import StudyGuideViewerPage from './pages/StudyGuideViewerPage';
 
 export default function App() {
   const { signed } = useAuth();
@@ -22,7 +22,7 @@ export default function App() {
       <Route element={<PrivateRoute />}>
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/guides/:id" element={<GuiaPlaceholderPage />} />
+          <Route path="/guides/:id" element={<StudyGuideViewerPage />} />
         </Route>
       </Route>
 

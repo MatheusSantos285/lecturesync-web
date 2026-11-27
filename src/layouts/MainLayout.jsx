@@ -61,7 +61,7 @@ export default function MainLayout() {
         </div>
       )}
 
-      <div className="md:pl-[260px]">
+      <div className="md:pl-[260px] print:pl-0">
         <Outlet
           context={{ guias, loadingGuias, guiasError, refreshGuias: loadGuias, online }}
         />

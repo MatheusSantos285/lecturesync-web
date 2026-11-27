@@ -36,7 +36,7 @@ export default function Sidebar({ guias = [], onClose, online }) {
   }
 
   return (
-    <div className="flex h-full flex-col border-r border-slate-200 bg-white">
+    <div className="no-print flex h-full flex-col border-r border-slate-200 bg-white">
       <div className="flex items-center justify-between px-5 py-5">
         <NavLink to="/dashboard" onClick={onClose} className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-academic-primary text-white">
