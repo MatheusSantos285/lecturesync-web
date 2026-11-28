@@ -74,7 +74,7 @@ export default function GuideHeader({ guia }) {
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/dashboard"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-academic-primary"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-academic-primary dark:text-slate-400 dark:hover:text-indigo-400"
         >
           <ArrowLeft size={16} />
           Dashboard
@@ -83,7 +83,7 @@ export default function GuideHeader({ guia }) {
           <button
             type="button"
             onClick={exportMarkdown}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-academic-primary hover:text-academic-primary"
+            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-academic-primary hover:text-academic-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
           >
             <Download size={16} />
             <span className="hidden sm:inline">Markdown</span>
@@ -91,7 +91,7 @@ export default function GuideHeader({ guia }) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-academic-primary hover:text-academic-primary"
+            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:border-academic-primary hover:text-academic-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
           >
             <Printer size={16} />
             <span className="hidden sm:inline">PDF</span>
@@ -100,17 +100,17 @@ export default function GuideHeader({ guia }) {
       </div>
 
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-academic-primary text-white">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-academic-primary text-white dark:bg-indigo-600">
           <FileText size={22} />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-academic-primary">
+          <p className="text-sm font-semibold text-academic-primary dark:text-indigo-400">
             {guia.disciplina || 'Geral'}
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-academic-dark sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-academic-dark dark:text-slate-100 sm:text-3xl">
             {guia.tituloAula}
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Gerado em {dateLabel(guia.geradoEm)}
             {guia.metadadosIa?.modeloUtilizado && (
               <span> · {guia.metadadosIa.modeloUtilizado}</span>

@@ -59,7 +59,7 @@ export default function StudyGuideViewerPage() {
   if (loading) {
     return (
       <main className="mx-auto flex w-full max-w-4xl items-center justify-center px-4 py-20">
-        <span className="flex items-center gap-2 text-sm text-slate-500">
+        <span className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
           <Loader2 size={18} className="animate-spin" />
           Carregando guia de estudo...
         </span>
@@ -70,7 +70,7 @@ export default function StudyGuideViewerPage() {
   if (!guia) {
     return (
       <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
           <AlertCircle size={18} className="mt-0.5 shrink-0" />
           <span>{error || 'Não foi possível carregar este guia.'}</span>
         </div>
@@ -86,7 +86,7 @@ export default function StudyGuideViewerPage() {
       <GuideHeader guia={guia} />
 
       {usingCache && (
-        <div className="no-print mb-6 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+        <div className="no-print mb-6 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
           <WifiOff size={18} className="mt-0.5 shrink-0" />
           <span>
             Você está lendo uma versão salva neste dispositivo. Alguns dados podem estar
@@ -95,7 +95,7 @@ export default function StudyGuideViewerPage() {
         </div>
       )}
 
-      <div className="no-print mb-6 flex flex-wrap gap-2 rounded-xl bg-slate-100 p-1">
+      <div className="no-print mb-6 flex flex-wrap gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-900">
         {TABS.map((tab) => {
           const count =
             tab.key === 'topicos'
@@ -111,8 +111,8 @@ export default function StudyGuideViewerPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
                 active
-                  ? 'bg-white text-academic-primary shadow-sm'
-                  : 'text-slate-500 hover:text-academic-dark'
+                  ? 'bg-white text-academic-primary shadow-sm dark:bg-slate-800 dark:text-indigo-400'
+                  : 'text-slate-500 hover:text-academic-dark dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
               <tab.icon size={16} />
@@ -120,7 +120,9 @@ export default function StudyGuideViewerPage() {
               {count != null && (
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs ${
-                    active ? 'bg-indigo-50' : 'bg-white'
+                    active
+                      ? 'bg-indigo-50 text-academic-primary dark:bg-indigo-950/60 dark:text-indigo-300'
+                      : 'bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                   }`}
                 >
                   {count}
@@ -135,7 +137,7 @@ export default function StudyGuideViewerPage() {
       {activeTab === 'topicos' && <TopicsAccordion topicos={guia.topicosPrincipais || []} />}
       {activeTab === 'flashcards' && <FlashcardDeck flashcards={guia.flashcards || []} />}
 
-      <p className="no-print mt-8 text-xs text-slate-400">
+      <p className="no-print mt-8 text-xs text-slate-400 dark:text-slate-500">
         Este guia fica disponível offline neste dispositivo por ser um dos 5 últimos abertos.
       </p>
     </main>

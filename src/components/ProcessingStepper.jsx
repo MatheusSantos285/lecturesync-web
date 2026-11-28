@@ -8,8 +8,8 @@ const STEPS = [
 
 export default function ProcessingStepper({ currentStep }) {
   return (
-    <div className="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5">
-      <p className="mb-4 text-sm font-semibold text-academic-dark">
+    <div className="mt-5 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5 dark:border-indigo-950/60 dark:bg-indigo-950/20">
+      <p className="mb-4 text-sm font-semibold text-academic-dark dark:text-slate-100">
         Gerando seu guia de estudo
       </p>
       <ol className="space-y-3">
@@ -23,14 +23,24 @@ export default function ProcessingStepper({ currentStep }) {
                   done
                     ? 'bg-emerald-500 text-white'
                     : active
-                      ? 'bg-academic-primary text-white'
-                      : 'bg-slate-200 text-slate-500'
+                      ? 'bg-academic-primary text-white dark:bg-indigo-600'
+                      : 'bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >
-                {done ? <Check size={14} /> : active ? <Loader2 size={14} className="animate-spin" /> : index + 1}
+                {done ? (
+                  <Check size={14} />
+                ) : active ? (
+                  <Loader2 size={14} className="animate-spin" />
+                ) : (
+                  index + 1
+                )}
               </span>
               <span
-                className={`text-sm ${done || active ? 'text-academic-dark' : 'text-slate-400'}`}
+                className={`text-sm ${
+                  done || active
+                    ? 'text-academic-dark dark:text-slate-100'
+                    : 'text-slate-400 dark:text-slate-500'
+                }`}
               >
                 {label}
               </span>
@@ -38,7 +48,7 @@ export default function ProcessingStepper({ currentStep }) {
           );
         })}
       </ol>
-      <p className="mt-4 text-xs text-slate-500">
+      <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
         O processamento pela IA pode levar até 60 segundos. Não feche esta página.
       </p>
     </div>

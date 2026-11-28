@@ -18,7 +18,9 @@ export default function MainLayout() {
       const page = await guiaService.listar({ page: 0, size: 10 });
       setGuias(page.content ?? []);
     } catch (error) {
-      setGuiasError(error.problemDetail?.detail || error.message || 'Falha ao carregar histórico.');
+      setGuiasError(
+        error.problemDetail?.detail || error.message || 'Falha ao carregar histórico.',
+      );
     } finally {
       setLoadingGuias(false);
     }
@@ -40,7 +42,7 @@ export default function MainLayout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-academic-bg">
+    <div className="min-h-screen bg-academic-bg dark:bg-slate-950">
       <Topbar onMenuClick={() => setDrawerOpen(true)} online={online} />
 
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] md:block">
@@ -53,7 +55,7 @@ export default function MainLayout() {
             type="button"
             aria-label="Fechar menu"
             onClick={() => setDrawerOpen(false)}
-            className="absolute inset-0 bg-academic-dark/50"
+            className="absolute inset-0 bg-academic-dark/50 dark:bg-slate-950/70"
           />
           <aside className="absolute inset-y-0 left-0 w-[280px] max-w-[85vw] shadow-2xl">
             <Sidebar guias={guias} online={online} onClose={() => setDrawerOpen(false)} />

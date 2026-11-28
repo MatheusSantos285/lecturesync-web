@@ -24,25 +24,27 @@ export default function TopicsAccordion({ topicos = [] }) {
   const allOpen = open.size === topicos.length && topicos.length > 0;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-academic-dark">
-          <Layers3 size={20} className="text-academic-primary" />
+        <h2 className="flex items-center gap-2 text-lg font-bold text-academic-dark dark:text-slate-100">
+          <Layers3 size={20} className="text-academic-primary dark:text-indigo-400" />
           Tópicos principais
         </h2>
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set() : new Set(topicos.map((_, i) => i)))}
-          className="text-sm font-semibold text-academic-primary hover:underline"
+          className="text-sm font-semibold text-academic-primary hover:underline dark:text-indigo-400"
         >
           {allOpen ? 'Recolher todos' : 'Expandir todos'}
         </button>
       </div>
 
       {topicos.length === 0 ? (
-        <p className="text-sm text-slate-500">Nenhum tópico retornado para este guia.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          Nenhum tópico retornado para este guia.
+        </p>
       ) : (
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800">
           {topicos.map((topico, index) => {
             const isOpen = open.has(index);
             return (
@@ -53,27 +55,27 @@ export default function TopicsAccordion({ topicos = [] }) {
                   aria-expanded={isOpen}
                   className="flex w-full items-start gap-3 py-4 text-left"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-academic-primary">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-academic-primary dark:bg-indigo-950/60 dark:text-indigo-300">
                     {topico.ordem ?? index + 1}
                   </span>
-                  <span className="flex-1 text-sm font-semibold text-academic-dark">
+                  <span className="flex-1 text-sm font-semibold text-academic-dark dark:text-slate-100">
                     {topico.titulo}
                   </span>
                   {topico.timestampReferencia != null && (
-                    <span className="hidden items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-500 sm:flex">
+                    <span className="hidden items-center gap-1 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400 sm:flex">
                       <Clock3 size={12} />
                       {formatTimestamp(topico.timestampReferencia)}
                     </span>
                   )}
                   <ChevronDown
                     size={18}
-                    className={`mt-0.5 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    className={`mt-0.5 shrink-0 text-slate-400 transition-transform dark:text-slate-500 ${isOpen ? 'rotate-180' : ''}`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="markdown-body pb-5 pl-10 pr-2 text-sm leading-relaxed text-slate-600">
+                  <div className="markdown-body pb-5 pl-10 pr-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {topico.timestampReferencia != null && (
-                      <p className="mb-2 flex items-center gap-1 text-xs font-medium text-academic-primary sm:hidden">
+                      <p className="mb-2 flex items-center gap-1 text-xs font-medium text-academic-primary dark:text-indigo-400 sm:hidden">
                         <Clock3 size={12} />
                         {formatTimestamp(topico.timestampReferencia)}
                       </p>

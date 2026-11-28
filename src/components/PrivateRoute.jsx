@@ -7,8 +7,8 @@ export default function PrivateRoute() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-academic-bg">
-        <span className="text-sm font-medium text-slate-500">
+      <div className="flex min-h-screen items-center justify-center bg-academic-bg dark:bg-slate-950">
+        <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
           Carregando sessão...
         </span>
       </div>

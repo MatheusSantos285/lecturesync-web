@@ -4,6 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4F46E5" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('@LectureSync:theme');
+          var dark =
+            stored === 'dark' ||
+            (!stored &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', dark ? '#0F172A' : '#4F46E5');
+        } catch (_) {
+          // Tema padrão aplicado pelo ThemeProvider.
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="LectureSync — transforme transcrições de aulas em guias de estudo com IA."

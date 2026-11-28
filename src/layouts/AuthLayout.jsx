@@ -3,8 +3,8 @@ import { Outlet } from 'react-router-dom';
 
 export default function AuthLayout() {
   return (
-    <div className="flex min-h-screen bg-academic-bg">
-      <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-academic-dark px-12 py-12 text-white lg:flex">
+    <div className="flex min-h-screen bg-academic-bg dark:bg-slate-950">
+      <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-academic-dark px-12 py-12 text-white lg:flex dark:bg-slate-900">
         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-academic-primary/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-indigo-400/10 blur-3xl" />
 
@@ -16,8 +16,8 @@ export default function AuthLayout() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm space-y-5">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur">
-            <div className="flex items-center gap-3 rounded-xl bg-white/10 p-3">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur dark:border-slate-700 dark:bg-slate-800/50">
+            <div className="flex items-center gap-3 rounded-xl bg-white/10 p-3 dark:bg-slate-700/60">
               <FileText size={20} className="text-indigo-300" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">aula_04.txt</p>
@@ -28,11 +28,11 @@ export default function AuthLayout() {
               <Sparkles size={20} />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/10 p-3">
+              <div className="rounded-xl bg-white/10 p-3 dark:bg-slate-700/60">
                 <BookOpen size={18} className="mb-2 text-indigo-300" />
                 <p className="text-xs font-medium">Resumo</p>
               </div>
-              <div className="rounded-xl bg-white/10 p-3">
+              <div className="rounded-xl bg-white/10 p-3 dark:bg-slate-700/60">
                 <GraduationCap size={18} className="mb-2 text-indigo-300" />
                 <p className="text-xs font-medium">Flashcards</p>
               </div>
@@ -54,7 +54,9 @@ export default function AuthLayout() {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-academic-primary text-white">
               <GraduationCap size={20} />
             </span>
-            <span className="text-lg font-bold text-academic-dark">LectureSync</span>
+            <span className="text-lg font-bold text-academic-dark dark:text-slate-100">
+              LectureSync
+            </span>
           </div>
           <Outlet />
         </div>

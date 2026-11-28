@@ -12,11 +12,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  @apply bg-academic-bg font-sans text-academic-dark;
+  @apply bg-academic-bg font-sans text-academic-dark dark:bg-slate-950 dark:text-slate-100;
 }
 
 button,
@@ -41,7 +45,7 @@ textarea {
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3 {
-  @apply mb-2 mt-5 font-bold text-academic-dark;
+  @apply mb-2 mt-5 font-bold text-academic-dark dark:text-slate-100;
 }
 
 .markdown-body h1 {
@@ -54,6 +58,11 @@ textarea {
 
 .markdown-body h3 {
   @apply text-base;
+}
+
+.markdown-body p,
+.markdown-body li {
+  @apply dark:text-slate-300;
 }
 
 .markdown-body p {
@@ -69,15 +78,15 @@ textarea {
 }
 
 .markdown-body strong {
-  @apply font-semibold text-academic-dark;
+  @apply font-semibold text-academic-dark dark:text-slate-100;
 }
 
 .markdown-body code {
-  @apply rounded bg-slate-100 px-1.5 py-0.5 text-[0.85em] text-academic-primary;
+  @apply rounded bg-slate-100 px-1.5 py-0.5 text-[0.85em] text-academic-primary dark:bg-slate-800 dark:text-indigo-300;
 }
 
 .markdown-body pre {
-  @apply mb-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100;
+  @apply mb-4 overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100 dark:bg-slate-950 dark:ring-1 dark:ring-slate-800;
 }
 
 .markdown-body pre code {
@@ -85,7 +94,7 @@ textarea {
 }
 
 .markdown-body a {
-  @apply text-academic-primary underline;
+  @apply text-academic-primary underline dark:text-indigo-400;
 }
 
 @media print {
@@ -93,7 +102,30 @@ textarea {
     display: none !important;
   }
 
-  body {
-    background: #fff;
+  html,
+  html.dark {
+    color-scheme: light !important;
+    background: #ffffff !important;
+  }
+
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  /* Força tinta escura e remove superfícies escuras com a classe dark ativa. */
+  html.dark body * {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  html.dark .markdown-body pre,
+  html.dark .markdown-body code {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
   }
 }
